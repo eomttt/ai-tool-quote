@@ -1,6 +1,5 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import { App } from '../../router/App';
 import { createPageData, createPageMetadata } from '../../server/page-metadata';
 import { siteConfigFromEnvironment } from '../../server/site-config';
@@ -25,20 +24,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  const { page, config } = await getPage(params);
+  const { page } = await getPage(params);
   if (page.kind === 'not-found') notFound();
-  return (
-    <>
-      <App key={page.language} page={page} />
-      {page.adsEnabled && page.kind === 'catalog' ? (
-        <Script
-          id="adsense-auto"
-          async
-          strategy="afterInteractive"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsenseClient}`}
-          crossOrigin="anonymous"
-        />
-      ) : null}
-    </>
-  );
+  return <App key={page.language} page={page} />;
 }

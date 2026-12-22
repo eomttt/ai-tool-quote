@@ -4,14 +4,14 @@ import { App } from '../router/App';
 import { preferredLanguage } from '../common/utils/page-route';
 import { createPageData, createPageMetadata } from './page-metadata';
 import { createSiteConfig, siteConfigFromEnvironment } from './site-config';
-import { renderAdsTxt, renderRobots, renderSitemap } from './site-resources';
+import { renderRobots, renderSitemap } from './site-resources';
 
 const config = createSiteConfig({ publicSiteUrl: 'https://tools.example.com' });
 
 describe('Next.js page data and metadata', () => {
   it('renders catalog HTML with the same language as its metadata', () => {
-    const korean = createPageData('/', 'ko-KR,en;q=0.8', config, true);
-    const english = createPageData('/en/images', 'ko-KR', config, true);
+    const korean = createPageData('/', 'ko-KR,en;q=0.8', config);
+    const english = createPageData('/en/images', 'ko-KR', config);
     const koreanHtml = renderToString(<App page={korean} />);
     const englishHtml = renderToString(<App page={english} />);
     expect(koreanHtml).toContain('Runway');
@@ -43,58 +43,41 @@ describe('Next.js page data and metadata', () => {
     expect(renderToString(<App page={createPageData('/ko/about', '', config)} />)).toContain(
       '정보를 확인하는 방법',
     );
+    expect(renderToString(<App page={createPageData('/ko/about', '', config)} />)).toContain(
+      '이 사이트에는 광고를 게재하지 않습니다.',
+    );
     expect(renderToString(<App page={createPageData('/en/privacy', '', config)} />)).toContain(
       'Searches and selections',
     );
-    const missing = createPageData('/does-not-exist', '', config, true);
+    expect(renderToString(<App page={createPageData('/en/privacy', '', config)} />)).toContain(
+      'We do not load advertising code.',
+    );
+    const missing = createPageData('/does-not-exist', '', config);
     expect(missing.kind).toBe('not-found');
     expect(createPageMetadata(missing, config, true).robots).toEqual({
       index: false,
       follow: false,
     });
     expect(createPageMetadata(missing, config, true).alternates).toBeUndefined();
-  });
-
-  it('keeps publisher verification separate from ad activation', () => {
-    const verification = createSiteConfig({
-      publicSiteUrl: 'https://tools.example.com',
-      adsenseClient: 'ca-pub-1234567890123456',
-    });
-    const page = createPageData('/ko', '', verification, true);
-    expect(page.adsEnabled).toBe(false);
-    expect(createPageMetadata(page, verification, true).other).toEqual({
-      'google-adsense-account': 'ca-pub-1234567890123456',
-    });
     expect(
-      createPageMetadata(createPageData('/en/privacy', '', verification), verification, true).other,
+      createPageMetadata(createPageData('/ko', '', config), config, true).other,
     ).toBeUndefined();
-    expect(
-      createPageData('/', '', { ...verification, adsenseEnabled: true }, false).adsEnabled,
-    ).toBe(false);
-    expect(renderAdsTxt(verification)).toBe(
-      'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n',
-    );
-    expect(renderAdsTxt(config)).toBeUndefined();
   });
 
-  it('uses the production domain and disables ads and indexing in Vercel previews', () => {
+  it('uses the production domain and disables indexing in Vercel previews', () => {
     const environment: NodeJS.ProcessEnv = {
       NODE_ENV: 'production',
       VERCEL_ENV: 'production',
       VERCEL_PROJECT_PRODUCTION_URL: 'tools.vercel.app',
-      ADSENSE_CLIENT: 'ca-pub-1234567890123456',
-      ADSENSE_ENABLED: 'true',
     };
     const production = siteConfigFromEnvironment(environment);
     expect(production.publicSiteUrl).toBe('https://tools.vercel.app');
-    expect(production.adsenseEnabled).toBe(true);
     const preview = siteConfigFromEnvironment({
       ...environment,
       VERCEL_ENV: 'preview',
       PUBLIC_SITE_URL: 'https://tools.example.com',
     });
     expect(preview.publicSiteUrl).toBeUndefined();
-    expect(preview.adsenseEnabled).toBe(false);
     expect(renderRobots(preview, true)).toContain('Disallow: /');
     expect(renderSitemap(preview)).toBeUndefined();
     expect(renderSitemap(config)?.match(/<loc>/g)).toHaveLength(8);
@@ -103,8 +86,8 @@ describe('Next.js page data and metadata', () => {
   });
 
   it('rejects malformed public settings', () => {
-    expect(() => createSiteConfig({ adsenseEnabled: true })).toThrow();
     expect(() => createSiteConfig({ publicSiteUrl: 'https://tools.example.com/path' })).toThrow();
-    expect(() => createSiteConfig({ adsenseClient: '<script>' })).toThrow();
+    expect(() => createSiteConfig({ publicSiteUrl: 'http://tools.example.com' })).toThrow();
+    expect(() => createSiteConfig({ contactEmail: 'not-an-email' })).toThrow();
   });
 });

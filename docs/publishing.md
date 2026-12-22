@@ -32,26 +32,13 @@ npx vercel --prod
 
 `.vercel/`과 `.env.local`은 로컬 연결·인증 파일이므로 커밋하지 않습니다. `.vercelignore`는 환경 파일과 조사 자료를 업로드에서 제외합니다. CLI 배포는 GitHub push와 별개이며, Git 자동 배포는 Vercel GitHub 앱에 저장소 접근 권한을 부여하고 연결한 뒤 사용할 수 있습니다.
 
-현재 광고는 꺼져 있습니다. [Vercel Hobby 정책](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage)은 개인의 비상업적 사용만 허용하므로, AdSense를 붙여 수익화하기 전에는 Pro 이상의 요금제가 필요합니다.
+광고 코드는 포함하지 않습니다. 사이트는 [Vercel Hobby](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage)의 비상업적 사용 범위에서 운영합니다.
 
 ## 언어와 검색 노출
 
 루트 방문은 HTTP `Accept-Language`의 한국어·영어 우선순위로 언어를 정하며, 지원 언어가 없으면 영어입니다. `/ko`, `/en`, `/ko/images`, `/en/images`는 언어가 고정된 URL입니다. 소개와 개인정보 안내도 각각 `/ko/about`, `/en/about`, `/ko/privacy`, `/en/privacy`에 있습니다.
 
 Next.js Metadata API로 언어별 canonical, hreflang, Open Graph를 생성합니다. `/sitemap.xml`과 `/robots.txt`는 Route Handler가 응답합니다. 공개 주소가 없거나 개발·Preview 배포이면 검색 색인을 금지하며, 도구 상세는 별도 URL 없이 탐색 중 여는 패널입니다.
-
-## AdSense 연결
-
-사이트에 광고를 게재해 수익을 받는 제품은 Google AdSense입니다. 처음에는 [자동 광고](https://support.google.com/adsense/answer/9261805?hl=ko) 하나로 시작합니다. 기존 공통 스크립트를 사용하므로 개별 광고 단위 ID나 배너 이미지는 필요하지 않으며, 광고 형식·양·제외 위치는 AdSense 계정에서 조정합니다.
-
-1. 사이트를 공개 HTTPS 도메인에 배포하고 `PUBLIC_SITE_URL`을 설정합니다.
-2. AdSense 계정을 만들고 사이트를 등록합니다. 발급받은 게시자 ID를 `ADSENSE_CLIENT=ca-pub-...`에 입력합니다.
-3. `ADSENSE_ENABLED=false`를 유지한 채 배포합니다. 자동으로 생성되는 계정 확인 메타 태그 또는 `/ads.txt`로 사이트를 확인하고 [검토를 요청](https://support.google.com/adsense/answer/7584263?hl=ko)합니다.
-4. 사이트 승인 후 계정에서 자동 광고를 설정하고 `ADSENSE_ENABLED=true`로 배포합니다.
-
-승인 전에는 코드만 넣어도 광고가 게재되지 않습니다. 광고 스크립트는 활성화된 프로덕션 카탈로그에서만 로드하며, 개발 모드와 소개·개인정보·404 페이지에서는 꺼집니다.
-
-EEA·영국·스위스에 광고를 게재할 경우 [Google이 요구하는 인증 CMP](https://support.google.com/adsense/answer/13554020?hl=en)를 계정에서 설정해야 합니다. 동의 관리는 아직 구성하지 않았습니다. 실제 호스팅의 로그 처리, 문의처, 사용 지역과 광고 설정에 맞춰 개인정보 안내를 검토하고 게시합니다. 현재 구현은 광고 연결을 위한 준비이며 계정 심사·동의 설정·광고 송출 확인까지 완료한 상태가 아닙니다.
 
 ## 게시 전 확인
 
@@ -62,4 +49,4 @@ npm run build
 npm run format:check
 ```
 
-공개 도메인에서 HTML 본문, 언어별 URL, 자산, 404 응답, sitemap, robots, ads.txt를 확인합니다. 브라우저에서는 검색·패널 전환·비교·개인정보 링크를 확인합니다. 검색어와 비교 선택은 브라우저 메모리에만 두고 서버로 전송하지 않습니다.
+공개 도메인에서 HTML 본문, 언어별 URL, 자산, 404 응답, sitemap, robots를 확인합니다. 브라우저에서는 검색·패널 전환·비교·개인정보 링크를 확인합니다. 검색어와 비교 선택은 브라우저 메모리에만 두고 서버로 전송하지 않습니다.

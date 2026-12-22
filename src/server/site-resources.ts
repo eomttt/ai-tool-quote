@@ -17,9 +17,3 @@ export function renderRobots(
     ? `User-agent: *\nAllow: /\nSitemap: ${config.publicSiteUrl}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n';
 }
-
-export function renderAdsTxt(config: SiteConfig) {
-  return config.adsenseClient
-    ? `google.com, ${config.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
-    : undefined;
-}

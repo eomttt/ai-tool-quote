@@ -15,7 +15,6 @@ export default async function NotFound() {
         kind: 'not-found',
         medium: 'video',
         year: new Date().getUTCFullYear(),
-        adsEnabled: false,
       }}
     />
   );
