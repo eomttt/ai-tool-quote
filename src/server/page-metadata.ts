@@ -9,7 +9,6 @@ export function createPageData(
   pathname: string,
   acceptLanguage: string,
   config: SiteConfig,
-  production = process.env.NODE_ENV === 'production',
 ): PageData {
   const route = resolvePage(pathname, acceptLanguage);
   return {
@@ -17,7 +16,6 @@ export function createPageData(
     kind: route.kind,
     medium: route.medium,
     year: new Date().getUTCFullYear(),
-    adsEnabled: production && config.adsenseEnabled,
     contactEmail: config.contactEmail,
   };
 }
@@ -72,9 +70,5 @@ export function createPageMetadata(
       url: canonical,
     },
     twitter: { card: 'summary', title, description },
-    other:
-      production && config.adsenseClient && page.kind === 'catalog'
-        ? { 'google-adsense-account': config.adsenseClient }
-        : undefined,
   };
 }

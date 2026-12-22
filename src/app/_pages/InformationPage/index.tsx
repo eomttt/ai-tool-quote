@@ -26,7 +26,7 @@ export function InformationPage({ page }: { page: PageData }) {
             <h2>{t('about.comparisonTitle')}</h2>
             <p>{t('about.comparison')}</p>
             <h2>{t('about.revenueTitle')}</h2>
-            <p>{t(page.adsEnabled ? 'about.revenueEnabled' : 'about.revenueDisabled')}</p>
+            <p>{t('about.revenue')}</p>
           </>
         ) : page.kind === 'privacy' ? (
           <>
@@ -37,21 +37,7 @@ export function InformationPage({ page }: { page: PageData }) {
             <h2>{t('privacy.connectionTitle')}</h2>
             <p>{t('privacy.connection')}</p>
             <h2>{t('privacy.adsTitle')}</h2>
-            <p>{t(page.adsEnabled ? 'privacy.adsEnabled' : 'privacy.adsDisabled')}</p>
-            {page.adsEnabled ? (
-              <>
-                <p>{t('privacy.cookies')}</p>
-                <p>
-                  <a href="https://myadcenter.google.com/">{t('privacy.adSettings')}</a>
-                  {' · '}
-                  <a href="https://policies.google.com/technologies/partner-sites">
-                    {t('privacy.googlePolicy')}
-                  </a>
-                  {' · '}
-                  <a href="https://optout.aboutads.info/">{t('privacy.otherVendors')}</a>
-                </p>
-              </>
-            ) : null}
+            <p>{t('privacy.ads')}</p>
             <h2>{t('privacy.linksTitle')}</h2>
             <p>{t('privacy.links')}</p>
           </>

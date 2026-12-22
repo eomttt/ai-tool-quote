@@ -60,7 +60,7 @@ JSON은 Zod로 검증합니다. 도구 ID 중복, 연결되지 않은 가격 ID,
 - `src/domains/catalog`: 도구 데이터, 검증, 특징·가격 표시
 - `src/common`: 공통 UI와 스타일
 
-공식 요금표를 확인한 뒤 JSON으로 관리합니다. 공식 페이지를 수동 명령으로 수집하는 크롤러를 제공합니다. 정기 실행 주기는 아직 정하지 않았습니다. SSR·언어별 URL·사이트맵·AdSense 연결 코드를 준비했습니다. [Vercel](https://ai-tool-quote.vercel.app)에 공개 배포했으며 광고는 꺼져 있습니다. [게시 방법](docs/publishing.md)에 서버 실행과 도메인·게시자 ID 설정을 정리했습니다. 결제와 콘텐츠 생성은 제공하지 않습니다. 가격 갱신 방식은 [가격 갱신 문서](docs/pricing-updates.md)에 정리했습니다.
+공식 요금표를 확인한 뒤 JSON으로 관리합니다. 공식 페이지를 수동 명령으로 수집하는 크롤러를 제공합니다. 정기 실행 주기는 아직 정하지 않았습니다. SSR·언어별 URL·사이트맵을 준비했습니다. [Vercel](https://ai-tool-quote.vercel.app)에 공개 배포했으며 광고 코드는 포함하지 않습니다. [게시 방법](docs/publishing.md)에 서버 실행과 도메인 설정을 정리했습니다. 결제와 콘텐츠 생성은 제공하지 않습니다. 가격 갱신 방식은 [가격 갱신 문서](docs/pricing-updates.md)에 정리했습니다.
 
 ## 공식 요금 수집
 
